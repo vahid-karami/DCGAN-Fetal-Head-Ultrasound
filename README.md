@@ -1,3 +1,6 @@
+[![English](https://img.shields.io/badge/lang-English-blue.svg)](README.md)
+[![Persian](https://img.shields.io/badge/lang-Persian-green.svg)](README.fa.md)
+
 # DCGAN for Fetal Head Ultrasound Synthesis
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vahid-karami/DCGAN-Fetal-Head-Ultrasound/blob/main/notebooks/dcgan_fetal_head_hc18.ipynb)
