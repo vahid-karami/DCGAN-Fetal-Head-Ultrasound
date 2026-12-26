@@ -19,9 +19,9 @@ HC18 grand challenge (van den Heuvel *et al.*, *PLoS ONE* 2018, [Zenodo 1327317]
 2. **Reference set:** 800 random real images without augmentation, used for FID and the reference LBPv.
 3. **Augmentation:** random horizontal flip and rotation (±10°) on the GPU, a different one for each image.
 4. **Model:** DCGAN (Radford *et al.* 2016): generator with transposed convolutions, discriminator with strided convolutions.
-5. **Training:** one model per training size (100, 300, 500, 800, 999 images), 1000 epochs, generator saved at 300, 500, 800 and 1000 epochs: 20 settings.
-6. **Generation:** 800 synthetic images per setting.
-7. **Metrics:** FID, PSNR, MI and LBPv against the real images, plus a real-vs-real baseline.
+5. **Training:** one model per training size (100, 300, 500, 800, 999 images) and seed (3 seeds), 1000 epochs, generator saved at 300, 500, 800 and 1000 epochs: 20 settings × 3 seeds.
+6. **Generation:** 800 synthetic images per setting and seed.
+7. **Metrics:** FID, PSNR, MI and LBPv against the real images, reported as mean ± standard deviation over the seeds, plus a real-vs-real baseline.
 8. **Analysis:** tables and curves, Kruskal–Wallis test for the effect of training size, comparison with the official code's FID values, nearest-neighbour check for memorisation, and a real-or-synthetic test sheet.
 9. **Extra runs:** 128×128 images and learning rate 0.002.
 10. **Deployment:** ONNX export of the best generator and a Gradio demo.
@@ -41,6 +41,7 @@ RAM and GPU memory are reported during the whole run.
 | Training images | 100, 300, 500, 800, 999 | same |
 | Epochs evaluated | 300, 500, 800, 1000 | same |
 | Synthetic images per setting | 800 | 800 |
+| Random seeds | 3 (0, 1, 2) | 1 |
 
 ## Results
 
@@ -58,6 +59,7 @@ Results will be added after the full run on Colab.
 
 - The paper text gives a learning rate of 0.0002, but the official notebook uses 0.002. The main runs use 0.0002 and an extra run tests 0.002.
 - Weights are initialised with the standard DCGAN N(0, 0.02). The official code uses N(0, 0.002).
+- Each setting is trained with 3 random seeds, so results have a mean and standard deviation. The paper trained each setting once.
 - The clinician and engineer survey cannot be repeated. The notebook makes a test sheet with an answer key instead.
 - The official code counts LBP histogram bins between each image's minimum and maximum code; here the 8 codes are counted directly (codes 7, 14, 19, 127, 134, 142, 239, 247).
 
