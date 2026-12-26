@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# data and training outputs (created by the notebook)
+data/
+dcgan_hc18/
+*.zip
+*.pt
+*.pth
+
+# app: the exported generator is created by the notebook
+app/generator.onnx
+
+# OS
+.DS_Store
+Thumbs.db
